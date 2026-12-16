@@ -604,10 +604,11 @@ function renderSel() {
 function renderNote() {
   const time = d => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const syncLine = typeof gh === "undefined" ? null : !gh ? el("div", {}, el("button", { class: "linkbtn", onclick: syncDialog }, "Sync across devices…"))
-    : el("div", {}, syncState.status === "error" ? el("b", { text: "⚠ Sync: " + syncState.error + " " }) : syncState.status === "syncing" ? "⟳ Syncing with GitHub…" : syncState.at ? `⟳ Synced with GitHub at ${time(syncState.at)}. ` : "⟳ Sync on. ",
+    : el("div", {}, syncState.status === "error" ? el("b", { text: "⚠ Sync: " + syncState.error + " " }) : syncState.status === "syncing" ? "⟳ Syncing with GitHub… " : syncState.at ? `⟳ Synced with GitHub at ${time(syncState.at)}. ` : "⟳ Sync on. ",
       el("button", { class: "linkbtn", onclick: syncDialog }, syncState.status === "error" ? "Fix" : "Sync settings"));
-  const feedLine = typeof feedUrl === "undefined" ? null : el("div", {}, feedUrl ? (feedState.error ? el("b", { text: "⚠ Reddit: " + feedState.error + " " }) : feedState.at ? `↓ Checked Reddit at ${time(feedState.at)}. ` : "↓ Watching Reddit for new saves. ") : "",
-    el("button", { class: "linkbtn", onclick: feedDialog }, feedUrl ? "Reddit settings" : "Add new Reddit saves automatically…"));
+  const day = d => d.toDateString() === new Date().toDateString() ? time(d) : d.toLocaleDateString([], { month: "short", day: "numeric" }) + " " + time(d);
+  const feedLine = typeof inboxState === "undefined" ? null : inboxState.fetchedAt ? el("div", { text: `↓ Your PC last checked Reddit ${day(inboxState.fetchedAt)}.` })
+    : feedUrl ? el("div", {}, feedState.error ? el("b", { text: "⚠ Reddit: " + feedState.error + " " }) : "", el("button", { class: "linkbtn", onclick: feedDialog }, "Reddit settings")) : null;
   $("#storageNote").replaceChildren(syncLine || "", fileHandle && !fileError
     ? el("span", {}, "✓ Saved to ", el("b", { text: fileHandle.name }), lastFileSave ? ` at ${time(lastFileSave)}` : "", " and in this browser.")
     : el("span", {}, fileError ? el("b", { text: "⚠ " + fileError }) : "Saved in this browser only. ", fileError ? null : el("button", { class: "linkbtn", onclick: openBackup }, "Add a save file")));
@@ -894,6 +895,25 @@ async function checkFeed({ quiet = true } = {}) {
     catch { throw new Error("The browser couldn't reach Reddit (it may be blocking this). Use Import pages instead."); }
     if (!res.ok) throw new Error(`Reddit answered ${res.status}. If the link was reset on Reddit, paste the new one.`);
     const kids = ((await res.json()).data || {}).children || [];
+    feedState = { at: new Date(), error: "", added: 0 };
+    addFromFeed(kids, quiet);
+  } catch (e) { feedState = { ...feedState, error: e.message }; if (!quiet) toast(e.message); }
+  renderNote();
+}
+// Your PC's scheduled task puts the feed in data/reddit-feed.json (Reddit blocks servers and web pages).
+let inboxState = { fetchedAt: null, error: "" };
+async function checkInbox() {
+  if (!gh) return;
+  try {
+    const file = await ghApi(`/contents/data/reddit-feed.json?ref=${gh.branch}`);
+    if (!file) return;
+    const doc = JSON.parse(b64dec(file.content));
+    inboxState = { fetchedAt: doc.fetched_at ? new Date(doc.fetched_at) : null, error: "" };
+    addFromFeed(((doc.feed || {}).data || {}).children || [], true);
+  } catch (e) { inboxState.error = e.message; console.error(e); }
+  renderNote();
+}
+function addFromFeed(kids, quiet) {
     const fresh = [];
     for (const { kind, data: d } of kids) {
       if ((kind !== "t1" && kind !== "t3") || db.items[d.name]) continue; // already here, or deleted: never brought back
@@ -907,13 +927,11 @@ async function checkFeed({ quiet = true } = {}) {
         created_utc: d.created_utc ? new Date(d.created_utc * 1000).toISOString() : "", excerpt, summary };
       fresh.push({ ...it, category: suggest(it).category });
     }
-    feedState = { at: new Date(), error: "", added: fresh.length };
+    feedState = { ...feedState, added: fresh.length };
     if (fresh.length) {
       const now = new Date().toISOString();
       change(`Added ${fresh.length} newly saved post${fresh.length === 1 ? "" : "s"} from Reddit`, db2 => fresh.forEach(it => { if (!db2.items[it.id]) db2.items[it.id] = { ...it, tags: [], status: "active", imported_at: now, needs_review: true, source: "feed" }; }));
     } else if (!quiet) toast("No new saved posts on Reddit.");
-  } catch (e) { feedState = { ...feedState, error: e.message }; if (!quiet) toast(e.message); }
-  renderNote();
 }
 function feedDialog() {
   const inp = el("input", { type: "password", autocomplete: "off", placeholder: "https://old.reddit.com/saved.rss?feed=…", "aria-label": "Reddit feed link" }), err = el("p", { class: "err" });
@@ -936,7 +954,7 @@ function feedDialog() {
           toast(feedState.added ? `Connected. Added ${feedState.added} new post${feedState.added === 1 ? "" : "s"}.` : "Connected. No new saved posts right now."); } }, "Connect"))]);
   if (!feedUrl) inp.focus();
 }
-setInterval(() => { if (document.visibilityState === "visible") checkFeed(); }, 30 * 60000);
+setInterval(() => { if (document.visibilityState === "visible") { checkFeed(); checkInbox(); } }, 30 * 60000);
 
 /* ---------------- sync across devices via the GitHub repo ---------------- */
 // Data lives in data/saves.json on a "sync-data" branch, so saving doesn't rebuild the website each time.
@@ -1019,7 +1037,7 @@ function applyRemote(merged) {
 }
 let pendingRender = false;
 document.addEventListener("focusout", () => setTimeout(() => { if (pendingRender && !(document.activeElement && document.activeElement.closest(".sum-edit, dialog[open]"))) { pendingRender = false; renderGrid(); renderRail(); } }, 50));
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow().then(() => checkInbox()); });
 setInterval(() => { if (document.visibilityState === "visible") syncNow(); }, 60000);
 async function connectGitHub(token) {
   gh = { ...ghDefaults(), token: token.trim() };
@@ -1140,8 +1158,7 @@ function openBackup() {
       el("p", { class: "storage-note", text: gh ? `On. This device syncs with ${gh.owner}/${gh.repo} on GitHub.` : "Off. Connect your GitHub repository so your phone and computer share the same edits." }),
       el("div", { class: "row", style: "justify-content:flex-start" }, el("button", { class: "btn primary", onclick: e => { e.preventDefault(); syncDialog(); } }, gh ? "Sync settings" : "Set up sync"))),
     el("div", { class: "field" }, "New posts from Reddit",
-      el("p", { class: "storage-note", text: feedUrl ? "On. Newly saved posts are added whenever the app is open." : "Off. Paste your private saved-feed link so new saves are added by themselves." }),
-      el("div", { class: "row", style: "justify-content:flex-start" }, el("button", { class: "btn primary", onclick: e => { e.preventDefault(); feedDialog(); } }, feedUrl ? "Reddit settings" : "Set up"))),
+      el("p", { class: "storage-note", text: inboxState.fetchedAt ? `On. Your PC last checked Reddit ${inboxState.fetchedAt.toLocaleString()}. New saves are added when the app opens.` : "Off. Run “Set up auto-import.cmd” in D:\\Claude\\reddit-saved-app\\auto-import on your PC (sync must be on)." })),
     el("div", { class: "row", style: "justify-content:flex-start" },
       el("button", { class: "btn", onclick: e => { e.preventDefault(); download(`saved-posts-backup-${stamp()}.json`, JSON.stringify(db, null, 1), "application/json"); } }, "Download backup"),
       el("button", { class: "btn", onclick: e => { e.preventDefault(); restoreIn.click(); } }, "Restore from backup…"),
@@ -1201,7 +1218,7 @@ if (!db) {
 } else {
   render(); renderBanner();
   // pull other devices' edits first, then look for newly saved posts on Reddit
-  Promise.resolve(gh ? syncNow() : null).then(() => checkFeed());
+  Promise.resolve(gh ? syncNow() : null).then(() => { checkInbox(); checkFeed(); });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // ask the browser not to evict our data
   // Reconnect the save file from last time. If the browser still allows it, this is silent; otherwise the banner offers one click.
   if ("showSaveFilePicker" in window) idbGet("file").then(async h => {
