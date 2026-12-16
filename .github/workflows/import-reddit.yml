@@ -1,0 +1,40 @@
+name: Import new saved posts
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-reddit
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add new saved posts to the sync data
+        env:
+          REDDIT_FEED_URL: ${{ secrets.REDDIT_FEED_URL }}
+        run: |
+          cp scripts/import-reddit.mjs /tmp/import-reddit.mjs
+          if ! git ls-remote --exit-code origin sync-data >/dev/null; then
+            echo "Sync isn't set up yet (no sync-data branch). Nothing to do."; exit 0
+          fi
+          git config user.name "saved-posts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch -q origin sync-data && git checkout -q -B sync-data origin/sync-data
+            node /tmp/import-reddit.mjs data/saves.json
+            git diff --quiet && exit 0
+            git commit -qam "Import new saved posts" && git push -q origin sync-data && exit 0
+            echo "The app saved at the same moment, trying again"; sleep 5
+          done
+          exit 1
