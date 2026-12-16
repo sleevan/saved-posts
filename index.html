@@ -235,16 +235,44 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.25,1.15)}
 .storage-note{font-size:12px;color:var(--ink-3);line-height:1.4}
 .storage-note b{color:var(--ink-2)}
 
+.menu-btn,.scrim{display:none}
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
-  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  /* the category rail becomes a drawer that slides in from the left */
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:70;width:min(86vw,340px);height:100%;background:var(--paper);border-right:1px solid var(--line);
+    transform:translateX(-102%);transition:transform .32s cubic-bezier(.2,.9,.25,1);box-shadow:20px 0 50px -30px rgba(0,0,0,.5);visibility:hidden}
+  body.menu-open .rail{transform:none;visibility:visible}
+  .scrim{display:block;position:fixed;inset:0;z-index:65;background:rgba(29,26,22,.32);opacity:0;pointer-events:none;transition:opacity .25s}
+  body.menu-open .scrim{opacity:1;pointer-events:auto}
+  body.menu-open{overflow:hidden}
+  .menu-btn{display:grid;place-items:center;flex:none;width:38px;height:38px;margin-left:-10px;border:0;border-radius:50%;background:transparent;cursor:pointer;color:var(--ink)}
+  .menu-btn:hover{background:var(--paper-2)}
+  .topbar{padding-left:14px;top:10px}
+  .topbar > svg,#openPalette{display:none}
+  .sort{max-width:110px}
   .wordmark{font-size:48px}
+  main{padding-bottom:120px}
+  .selbar{left:12px;right:12px;transform:translateY(140%);flex-wrap:wrap;justify-content:center;border-radius:22px}
+  .selbar.show{transform:none}
+  .toast{left:12px;right:12px;max-width:none}
+  /* compact category header so posts start near the top of the screen */
+  .hero{padding:16px 0 12px;scroll-margin-top:72px}
+  .hero .eyebrow,.hero .meta .hint,.squiggle{display:none}
+  .hero h1{font-size:30px;margin:0 0 4px;animation:none!important}
+  .hero .meta{margin-top:0;gap:8px;font-size:13px}
+  .hero .big{font-size:20px}
+  .hero-actions{margin-top:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .hero-actions .btn{padding:5px 12px;font-size:13px;white-space:nowrap}
+  .banner{padding:12px 14px;gap:10px}
+  .banner strong{font-size:17px}
 }
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.rail{transition:none}}
 </style>
 </head>
 <body>
 <div class="app">
-  <aside class="rail" aria-label="Categories">
+  <div class="scrim" id="scrim"></div>
+  <aside class="rail" id="rail" aria-label="Categories">
     <div>
       <h2 class="wordmark">Saved<span>.</span></h2>
       <p class="tagline">Your Reddit saves, sorted by hand.</p>
@@ -265,6 +293,7 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.25,1.15)}
 
   <main>
     <div class="topbar" role="search">
+      <button class="menu-btn" id="menuBtn" aria-label="Open categories" aria-controls="rail" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16"/></svg></button>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search titles, summaries, subreddits, tags…" aria-label="Search">
       <select class="sort" id="sort" aria-label="Sort">
@@ -559,7 +588,24 @@ function renderNote() {
 function addTagTo(it, t) { if (t.length > 40) throw new Error("Keep tags under 40 characters."); it.tags = it.tags || []; if (!it.tags.some(x => same(x, t))) it.tags.push(t); }
 function del(it) { it.status = "deleted"; it.deleted_at = new Date().toISOString(); delete it.needs_review; }
 function restore(it) { it.status = "active"; delete it.deleted_at; }
-function go(view) { state.view = view; state.selected.clear(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function go(view) {
+  const wasOpen = document.body.classList.contains("menu-open");
+  closeMenu(); state.view = view; state.selected.clear(); render();
+  // On a phone, jump straight to the posts (past the save banner) once the drawer has slid away.
+  if (mobile.matches) requestAnimationFrame(() => $("#hero").scrollIntoView({ behavior: wasOpen ? "instant" : "smooth", block: "start" }));
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+}
+/* phone layout: categories live in a drawer opened from the top-left button */
+const mobile = matchMedia("(max-width:860px)");
+function openMenu() { document.body.classList.add("menu-open"); $("#menuBtn").setAttribute("aria-expanded", "true"); const cur = $('#rail [aria-current="true"]') || $("#rail button"); cur && cur.focus({ preventScroll: true }); }
+function closeMenu() { if (!document.body.classList.contains("menu-open")) return; document.body.classList.remove("menu-open"); $("#menuBtn").setAttribute("aria-expanded", "false"); }
+$("#menuBtn").onclick = openMenu;
+$("#scrim").onclick = closeMenu;
+mobile.addEventListener("change", () => { if (!mobile.matches) closeMenu(); });
+// swipe the drawer left to close it
+let touchX = null;
+$("#rail").addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+$("#rail").addEventListener("touchend", e => { if (touchX != null && touchX - e.changedTouches[0].clientX > 60) closeMenu(); touchX = null; }, { passive: true });
 
 let toastTimer;
 function toast(msg, undoable) {
@@ -569,7 +615,7 @@ function toast(msg, undoable) {
 $("#toastUndo").onclick = () => { if (!undoSnap) return; db = JSON.parse(undoSnap); undoSnap = null; persist(); render(); toast("Undone"); };
 
 /* dialogs */
-function dialog(build) { const f = $("#dlgBody"); f.replaceChildren(...build().filter(Boolean)); $("#dlg").showModal(); return f; }
+function dialog(build) { closeMenu(); const f = $("#dlgBody"); f.replaceChildren(...build().filter(Boolean)); $("#dlg").showModal(); return f; }
 function closeDlg() { $("#dlg").close(); }
 function validName(name, except) {
   name = clean(name);
@@ -909,6 +955,7 @@ $("#palette").addEventListener("click", e => { if (e.target.id === "palette") $(
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPal(); }
   else if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); }
+  else if (e.key === "Escape" && document.body.classList.contains("menu-open")) { closeMenu(); $("#menuBtn").focus(); }
   else if (e.key === "Escape" && state.selected.size && !document.querySelector("dialog[open]")) { state.selected.clear(); renderGrid(); renderSel(); }
 });
 
