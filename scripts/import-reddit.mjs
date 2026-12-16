@@ -14,9 +14,35 @@ if (!/(^|\.)reddit\.com$/.test(url.hostname)) { console.error("REDDIT_FEED_URL i
 url.searchParams.set("limit", "100");
 url.searchParams.set("raw_json", "1");
 
-const res = await fetch(url, { headers: { "User-Agent": "saved-posts-sync/1.0 (personal saved-post organiser)" } });
-if (!res.ok) { console.error(`Reddit answered ${res.status} ${res.statusText}. If this keeps happening, Reddit is blocking the request.`); process.exit(1); }
-const children = ((await res.json()).data || {}).children || [];
+// Reddit blocks some servers; try the JSON feed on both hosts, then the RSS version.
+const UA = "saved-posts-sync/1.0 (personal saved-post organiser)";
+const decode = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, "&");
+function fromRss(xml) { // Atom feed -> same shape as the JSON listing
+  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => {
+    const tag = n => (e.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)<\/${n}>`)) || [])[1] || "";
+    const id = decode(tag("id")), link = (e.match(/<link href="([^"]+)"/) || [])[1] || "";
+    const sub = (e.match(/<category term="([^"]+)"/) || [])[1] || "";
+    const permalink = link.replace(/^https?:\/\/[^/]+/, "");
+    const kind = id.slice(0, 2);
+    const content = decode(decode(tag("content"))).replace(/submitted by[\s\S]*$/, "").replace(/\s+/g, " ").trim();
+    return { kind, data: { name: id, subreddit: sub, title: decode(tag("title")), link_title: decode(tag("title")), permalink, url: "", body: content, selftext: content,
+      created_utc: Date.parse(decode(tag("published") || tag("updated"))) / 1000 || 0 } };
+  });
+}
+let children = null, lastErr = "";
+for (const host of ["old.reddit.com", "www.reddit.com"]) {
+  for (const fmt of ["json", "rss"]) {
+    const u = new URL(url); u.hostname = host; u.pathname = u.pathname.replace(/saved\.json$/, "saved." + fmt);
+    try {
+      const res = await fetch(u, { headers: { "User-Agent": UA, Accept: fmt === "json" ? "application/json" : "application/atom+xml" } });
+      if (!res.ok) { lastErr = `${host} ${fmt}: ${res.status} ${res.statusText}`; console.log("Tried " + lastErr); continue; }
+      children = fmt === "json" ? (((await res.json()).data || {}).children || []) : fromRss(await res.text());
+      console.log(`Read the ${fmt} feed from ${host}.`); break;
+    } catch (e) { lastErr = `${host} ${fmt}: ${e.message}`; console.log("Tried " + lastErr); }
+  }
+  if (children) break;
+}
+if (!children) { console.error("Reddit blocked every attempt. Last: " + lastErr); process.exit(1); }
 console.log(`Feed has ${children.length} saved items.`);
 
 const db = JSON.parse(readFileSync(FILE, "utf8"));
