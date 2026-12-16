@@ -1,8 +1,8 @@
 name: Import new saved posts
 
+# Reddit blocks GitHub's servers (403), so the schedule is off and the app reads the feed itself.
+# Kept as a manual job in case Reddit stops blocking: Actions -> Import new saved posts -> Run workflow.
 on:
-  schedule:
-    - cron: "17 */3 * * *"   # every 3 hours
   workflow_dispatch:
 
 permissions:
