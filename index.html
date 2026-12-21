@@ -607,7 +607,7 @@ function renderNote() {
     : el("div", {}, syncState.status === "error" ? el("b", { text: "⚠ Sync: " + syncState.error + " " }) : syncState.status === "syncing" ? "⟳ Syncing with GitHub… " : syncState.at ? `⟳ Synced with GitHub at ${time(syncState.at)}. ` : "⟳ Sync on. ",
       el("button", { class: "linkbtn", onclick: syncDialog }, syncState.status === "error" ? "Fix" : "Sync settings"));
   const day = d => d.toDateString() === new Date().toDateString() ? time(d) : d.toLocaleDateString([], { month: "short", day: "numeric" }) + " " + time(d);
-  const feedLine = typeof inboxState === "undefined" ? null : inboxState.fetchedAt ? el("div", { text: `↓ Your PC last checked Reddit ${day(inboxState.fetchedAt)}.` })
+  const feedLine = typeof inboxState === "undefined" ? null : inboxState.fetchedAt ? el("div", { text: `↓ New Reddit saves last sent ${day(inboxState.fetchedAt)}.` })
     : feedUrl ? el("div", {}, feedState.error ? el("b", { text: "⚠ Reddit: " + feedState.error + " " }) : "", el("button", { class: "linkbtn", onclick: feedDialog }, "Reddit settings")) : null;
   $("#storageNote").replaceChildren(syncLine || "", fileHandle && !fileError
     ? el("span", {}, "✓ Saved to ", el("b", { text: fileHandle.name }), lastFileSave ? ` at ${time(lastFileSave)}` : "", " and in this browser.")
@@ -900,7 +900,7 @@ async function checkFeed({ quiet = true } = {}) {
   } catch (e) { feedState = { ...feedState, error: e.message }; if (!quiet) toast(e.message); }
   renderNote();
 }
-// Your PC's scheduled task puts the feed in data/reddit-feed.json (Reddit blocks servers and web pages).
+// The reddit-sync userscript (running in your signed-in browser) puts the feed in data/reddit-feed.json.
 let inboxState = { fetchedAt: null, error: "" };
 async function checkInbox() {
   if (!gh) return;
@@ -1158,7 +1158,9 @@ function openBackup() {
       el("p", { class: "storage-note", text: gh ? `On. This device syncs with ${gh.owner}/${gh.repo} on GitHub.` : "Off. Connect your GitHub repository so your phone and computer share the same edits." }),
       el("div", { class: "row", style: "justify-content:flex-start" }, el("button", { class: "btn primary", onclick: e => { e.preventDefault(); syncDialog(); } }, gh ? "Sync settings" : "Set up sync"))),
     el("div", { class: "field" }, "New posts from Reddit",
-      el("p", { class: "storage-note", text: inboxState.fetchedAt ? `On. Your PC last checked Reddit ${inboxState.fetchedAt.toLocaleString()}. New saves are added when the app opens.` : "Off. Run “Set up auto-import.cmd” in D:\\Claude\\reddit-saved-app\\auto-import on your PC (sync must be on)." })),
+      el("p", { class: "storage-note", text: inboxState.fetchedAt ? `On. New Reddit saves were last sent ${inboxState.fetchedAt.toLocaleString()}. They're added when the app opens.` : "Off. Install the Reddit sync script in Tampermonkey (Chrome on PC, Firefox on Android). Sync must be on." }),
+      el("p", { class: "storage-note" }, el("a", { href: "https://sleevan.github.io/saved-posts/reddit-sync.user.js", target: "_blank", rel: "noopener", text: "Install the Reddit sync script" }), gh ? " · " : "",
+        gh ? el("a", { href: "#", text: "Copy GitHub token", onclick: async e => { e.preventDefault(); try { await navigator.clipboard.writeText(gh.token); toast("Token copied. Paste it when the script asks."); } catch (x) { toast("Couldn't copy the token."); } } }) : "")),
     el("div", { class: "row", style: "justify-content:flex-start" },
       el("button", { class: "btn", onclick: e => { e.preventDefault(); download(`saved-posts-backup-${stamp()}.json`, JSON.stringify(db, null, 1), "application/json"); } }, "Download backup"),
       el("button", { class: "btn", onclick: e => { e.preventDefault(); restoreIn.click(); } }, "Restore from backup…"),
