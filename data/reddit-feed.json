@@ -1,9 +1,23 @@
 {
- "fetched_at": "2026-12-21T13:44:04Z",
+ "fetched_at": "2026-12-22T13:17:36Z",
  "source": "browser",
  "feed": {
   "data": {
    "children": [
+    {
+     "kind": "t3",
+     "data": {
+      "name": "t3_1yoezjk",
+      "subreddit": "indieheads",
+      "title": "KEXP Listeners Best Albums of 2026",
+      "link_title": "",
+      "permalink": "/r/indieheads/comments/1yoezjk/kexp_listeners_best_albums_of_2026/",
+      "url": "https://www.kexp.org/countdowns/best-albums-of-2026/",
+      "body": "",
+      "selftext": "",
+      "created_utc": 1797654342
+     }
+    },
     {
      "kind": "t3",
      "data": {
@@ -1388,20 +1402,6 @@
       "body": "",
       "selftext": "Every piece of meat can be brined and gains water weight and flavor from long exposure (over an hour) to salt. That's the tl;dr, it's at the top.\n\n&#x200B;\n\nHave you ever cooked a nice steak or chicken breast that ended up dry and stringy? Try brining your meat before cooking. There are multiple ways to brine, but the end result is the same; the meat absorbs water and salt which add flavor and \"succulence\" or juiciness.\n\nMeat has a lower salt content than saltwater. When you surround the outside of the meat with salt, the permeable membranes in the meat allow salt water to evenly penetrate the meat's internal structure. This is because the dissolved salt wants to balance itself throughout its available area in water similar to how areas of high and low air pressure want to balance across their areas. The process is called osmosis.\n\nEDIT 1: I fail high school science because that's not how osmosis works, the water is gained because the salt activates muscle fibers and the fibers expand and suck up the water. Or something.\n\nThe result is that water and salt are distributed throughout the meat prior to cooking. Meat can gain 10% of its weight in saltwater. When cooked, this results in better flavor and higher retained water. However, when Maillard reactions are desired, i.e. a sear or crust, it is very important to dry the outside before cooking so the meat can fry on the outside instead of steam.\n\nBrining also makes the meat a harsher environment for harmful microbes. Some brines help the meat's internal enzymes tenderize the meat. Many many benefits.\n\nYou can 'wet' or 'dry' brine. Some pieces of meat are more suited to one method or the other. If you're not sure how to brine a piece of meat, the internet is a lovely resource. Here are some examples:\n\n\\- Steaks can be seasoned with salt and pepper and left in the fridge for a few hours to rest. Do your best to allow air to access all sides of the meat. I use two chopsticks or a couple of forks. The water on the surface of the meat will dissolve the salt. The resulting saltwater will penetrate the meat and do two good things - brine the meat and it dry the outside to help create Maillard reactions when cooking.\n\n\\- Chickens and other birds can be thoroughly rubbed with salt and other seasonings and left in the fridge to rest overnight. Since there is a lot of meat, we can be generous with the seasonings, working them into every crevice of the meat and under the skin. Same as the steak, the seasonings will help the bird retain water and dry out the skin to help it crisp.\n\n\\- Large roasts and meats with high amounts of connective tissue or long cook times can be submerged in saltwater, milk, pickle juice, clarified butter, and on and on. There are many creative methods out there. Some well-known examples include buttermilk fried chicken, pastrami, and corned beef which can be brined for several days!\n\n&#x200B;\n\nSince my first time brining and properly cooking a piece of chicken, my feeling now is that I'm wasting the potential and not respecting the precious resource that is meat. I hope you will try it and maybe you will feel the same!\n\nEDIT 2: yes this will add sodium to your diet but not as much as eating processed or restaurant foods which are loaded with salt.",
       "created_utc": 1689636438
-     }
-    },
-    {
-     "kind": "t3",
-     "data": {
-      "name": "t3_14gc9sg",
-      "subreddit": "ScienceUncensored",
-      "title": "New Study Says Number Of Teens Who Don't Enjoy Life Has Doubled Thanks To Social Media",
-      "link_title": "",
-      "permalink": "/r/ScienceUncensored/comments/14gc9sg/new_study_says_number_of_teens_who_dont_enjoy/",
-      "url": "https://nypost.com/2023/06/19/number-of-teens-who-dont-enjoy-life-has-doubled-with-social-media/",
-      "body": "",
-      "selftext": "",
-      "created_utc": 1687461570
      }
     }
    ]
