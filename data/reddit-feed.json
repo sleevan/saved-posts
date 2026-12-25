@@ -1,9 +1,93 @@
 {
- "fetched_at": "2026-12-22T13:17:36Z",
+ "fetched_at": "2026-12-25T15:30:38Z",
  "source": "browser",
  "feed": {
   "data": {
    "children": [
+    {
+     "kind": "t3",
+     "data": {
+      "name": "t3_1yt0i22",
+      "subreddit": "ThinkingDeeplyAI",
+      "title": "The guy who built Claude Code just shared 12 tips for 2027. Most of us are still using it the old way.",
+      "link_title": "",
+      "permalink": "/r/ThinkingDeeplyAI/comments/1yt0i22/the_guy_who_built_claude_code_just_shared_12_tips/",
+      "url": "https://i.redd.it/y9q0i68h3m9i1.png",
+      "body": "",
+      "selftext": "**TLDR:** Boris Cherny, the guy who built Claude Code, shared 12 tips for 2027. The theme running through all of them: stop handing Claude steps and start handing it whole jobs, then give it a way to prove the work is right. If you only do two, do #4 and #6.\n\nBoris is doing some interesting things.  Big jobs, running in the cloud, with Claude checking and reviewing its own output. Here's the full list.\n\n**1. Do most of your work in Projects**\n\n* Give a project one big job. Claude hands the pieces to helper Claudes itself.\n* Run a few projects at a time. Each one comes back to you only when it needs help.\n* To try it: Claude desktop app > Code tab > create a project.\n\n**2. Run everything in the cloud**\n\n* Cloud is Claude's own computer (to work even when your laptop is closed).\n* It takes a bit of setup once. After that, there is nothing to keep open or clean up.\n* Keep local sessions for jobs that live on your computer, like cleaning up your hard drive.\n\n**3. Use Auto mode for everything**\n\n* A second Claude decides if each action is allowed, so you stop clicking yes, yes, yes.\n* It is included in every plan, and it gets smarter the more you use it.\n* If it blocks something it shouldn't, type /permissions and allow it this time or every time.\n\n**4. Give Claude a way to check its work**\n\n* Before it starts, tell Claude how to test the result from start to finish.\n* Let it click around like a person would. The Chrome extension does this for websites.\n* Write the checking steps once & save them as a skill called \"verify\".\n* For example: \"when you're done, open the file & check every number from the source.\"\n\n**5. Put the weekly chores on a schedule**\n\n* A routine is Claude doing a job on a schedule, without you checking in.\n* Pick the upkeep nobody wants: clearing out what's dead, keeping docs up to date.\n* To start one, just ask. You don't need the perfect prompt.\n\n**6. Say what you want, not how to do it**\n\n* Prompt like you'd brief a coworker: result, where the data is, how thorough to be.\n* His good prompt is four short sentences. It ends with \"be exhaustive. do it weekly.\"\n* Drop the steps & \"show me so I can confirm\" checkpoints. Older models needed them.\n* For example: \"find every unpaid invoice from this year. use the finance folder. be exhaustive. do it weekly.\"\n\n**7. Connect the apps you work in**\n\n* When it makes the wrong call, ask: what would it have needed to see to do this better?\n* Then connect that app. His include Slack, Google Docs and his company's data.\n* Connect them once so they are there in every session. Claude should see what you see.\n\n**8. Write your principles down**\n\n* Keep three docs: how the end goal should work, how it should look, and what you care about for security.\n* Without them, Claude builds the way it assumes things should work, not your way.\n* Spell out which risks matter to you. Otherwise Claude assumes the worst and gets overly cautious.\n* Share the same docs with your team, so people and Claude follow one set of principles.\n\n**9. Let Claude review the work**\n\n* At Anthropic, Claude does most of the reviews, the fix-ups after them, and the approvals.\n* The surprise for him: quality went up, because Claude's reviews are more thorough than a person's.\n* Choose the effort. Low is cheap and fast.\n\n**10. Give Claude a number to hit**\n\n* Give it a target, tell it to keep iterating and testing until it actually gets there with the final results.\n* Eg: a page that loads in under 500ms (pretty fast)\n\n**11. Ask for a video or an interactive page**\n\n* When something is new or complex, ask Claude to explain it visually first.\n* Then ask follow-up questions: the tradeoffs, the key decisions, how the main parts fit together.\n* Attach the explainer when you share the work with coworkers.\n\n**12. Ask for things you think are too hard**\n\n* Claude got way smarter than before and it will keep getting smarter than what it is today.\n* Be more delusional with your prompts. Push and test its limit. Be ambitious with the kind of tasks you want it to do.\n* Instead of a small part, have it design & build the whole thing, and check with you on key decisions.\n* I use Wispr flow to get in the flow state of me being delusional while prompting. It helps me not (over)think while typing. i just press shift on my keyboard, using my voice.\n\nhttps://preview.redd.it/7m9sso4l3m9i1.png?width=2880&format=png&auto=webp&s=73d4a85a00b6c7a6f4c6168eefff474038d251ad\n\n  \n  \n**Where I'd start**\n\nDon't try all 12 this week. Take one job you already do every Friday. Write it as a four-sentence prompt (#6), add one line on how to check the result (#4), and once it's right twice in a row, put it on a schedule (#5).\n\nI think #4 is the one that makes the rest safe. Auto mode, cloud runs and routines all mean you're watching less. If Claude can't check its own work, you've just automated making mistakes faster.\n\nhttps://preview.redd.it/6dm1nnkm3m9i1.png?width=2880&format=png&auto=webp&s=b8b2f8d1ddb079ef92632b53bcda8dc878b170dc\n\n  \n**FAQ**\n\n**Isn't Auto mode for everything risky?**  \nIt can be. A second Claude checking each action is a filter, not a guarantee. I'd keep a human on anything you can't undo: production deploys, deleting data, sending money.\n\n**Do I need to be a developer for this?**  \nNo. The invoice prompt in #6 has nothing to do with code. Weekly reports, file cleanup and research all fit the same pattern.\n\n**Won't this burn through my usage?**  \nBigger jobs and scheduled runs do use more. Start with one project and one routine, use low effort for reviews, and see what your week looks like before adding more.\n\n**Which of the 12 are you already doing, and which one do you think is wrong?**",
+      "created_utc": 1798163688
+     }
+    },
+    {
+     "kind": "t3",
+     "data": {
+      "name": "t3_1ys5w79",
+      "subreddit": "food",
+      "title": "[Homemade] Fall Off The Bone Beef Ribs",
+      "link_title": "",
+      "permalink": "/r/food/comments/1ys5w79/homemade_fall_off_the_bone_beef_ribs/",
+      "url": "https://v.redd.it/3e98yjrsxd9i1",
+      "body": "",
+      "selftext": "",
+      "created_utc": 1798064831
+     }
+    },
+    {
+     "kind": "t3",
+     "data": {
+      "name": "t3_1ysr755",
+      "subreddit": "food",
+      "title": "[Homemade] French Baguettes",
+      "link_title": "",
+      "permalink": "/r/food/comments/1ysr755/homemade_french_baguettes/",
+      "url": "https://v.redd.it/2wvtwmfhoj9i1",
+      "body": "",
+      "selftext": "",
+      "created_utc": 1798134363
+     }
+    },
+    {
+     "kind": "t3",
+     "data": {
+      "name": "t3_1yrgewd",
+      "subreddit": "food",
+      "title": "[Homemade] Crispy Edge Pan Pizza",
+      "link_title": "",
+      "permalink": "/r/food/comments/1yrgewd/homemade_crispy_edge_pan_pizza/",
+      "url": "https://v.redd.it/n2kqpeq4k79i1",
+      "body": "",
+      "selftext": "",
+      "created_utc": 1797987609
+     }
+    },
+    {
+     "kind": "t3",
+     "data": {
+      "name": "t3_1yqs5r7",
+      "subreddit": "DuneImperium",
+      "title": "Introducing the Dune: Imperium Setup Companion (DISC)",
+      "link_title": "",
+      "permalink": "/r/DuneImperium/comments/1yqs5r7/introducing_the_dune_imperium_setup_companion_disc/",
+      "url": "https://duneimperiumsetupcompanion.com/",
+      "body": "",
+      "selftext": "As a proud owner of every game/expansion of Dune: Imperium I can get my hands on, it has started to become quite difficult to keep straight the great multitude of ways to play the game. As of Conspiracy, we now have 2 base games, 4 expansions, 3 (maybe more) variants, and around 7 modules, all with their various ifs, ands, or buts scattered across 6 rulebooks. Just imagine the headache of making sure you've set up the game properly if you're using all the expansions (maybe many of you don't have to imagine 😉)!  \n  \nWell, allow me to introduce the [Dune: Imperium Setup Companion](https://duneimperiumsetupcompanion.com/) (or DISC, for short). The DISC is intended to make setup easy: simply select the base game, number of players, expansions, modules, and variants you intend to play with, and the app will aggregate all the proper setup steps in their proper order for you, all in one place!\n\n[V1 of the Dune: Imperium Setup Companion](https://preview.redd.it/mt1mwi7wp19i1.png?width=1890&format=png&auto=webp&s=1f0019be88e0a37db60f2261292266a02b582a2f)\n\nI haven't tested every possible configuration (there are over 100,000), so if you find any bugs or improvements feel free to drop a comment! In the meantime it should be good enough to make setup for your next game of Dune: Imperium much easier. 🙂 Happy gaming!",
+      "created_utc": 1797916899
+     }
+    },
+    {
+     "kind": "t3",
+     "data": {
+      "name": "t3_1yr7x30",
+      "subreddit": "SBCGaming",
+      "title": "CFW you've been waiting for! PaperPlaneOS (sub 1.5sec boot time), fastest booting on H700 and RK3326 w/ Portmaster, Syncthing and Tailscale.",
+      "link_title": "",
+      "permalink": "/r/SBCGaming/comments/1yr7x30/cfw_youve_been_waiting_for_paperplaneos_sub_15sec/",
+      "url": "https://v.redd.it/3fpf2g5uo59i1",
+      "body": "",
+      "selftext": "Hey folks,\n\nThe fastest booting CFW (with no compromises) is here. It's open source and boots your H700 Anbernic devices in under 1.5 seconds (1.2 seconds from Power LED to a useable Menu) and RK3326 device is under 2 seconds. I have been working on this for a while now. A few people have tested it but I feel it's ready for a public beta release and for more people to test it out.  \n\n\nIt has been built from the ground up (not a fork) for ultrafast boot time and general snappiness, it gets out of your way to get you to your games faster with all the features you need. it's running mainline Linux 7.2 and performance is on par if not slightly better than BSP based CFW.  \n\n\nFeatures:\n\n* Complete Retroarch support (customize all you want, hotkeys, shader, etc)\n* Support for boxart, video, rating and synopsis for game list\n* Resume straight back into your game on boot\n* A snappy Recent Games menu (similar to Onion OS)\n* PPSSPP standalone\n* Retroachievements\n* ES-DE-like game video screensaver to discover games\n* Multiple bundled themes, including a Slot/Socket like theme and Art Book Next\n* Focus mode: Boot straight into a single system (Works best with Cart theme)\n* Built-in scraper (screenscraper.fr)\n* Wifi\n* Bluetooth (Audio and Controllers, H700 only)\n* SSH, Tailscale\n* HDMI\n* Syncthing\n* Auto Joystick calibration\n* Support for Online updates\n* Support for multiple languages: English, Español, Português and Mandarin\n* Portmaster (Games tested: Half Life, Stardew valley, GTA Vice City, Doom, Celeste, Tiny crate, Neverball, Gravity Circuit, Super Mario World, YTC and Switchfin)\n\n\n\nPlanned for future:\n\n* Faster Emulators for harder to run systems\n* Custom Theme that you can build yourself\n* Offline Retroachievements\n* Display/Audio tuning\n* etc (If you want a feature request in discord)\n\n\n\nDevices Supported: Almost all of the Anbernic H700 devices (RG SP, RG34XX, RG34XX SP, RG40XXH, RG28XX, RG35XX Plus, RG35XX SP, RG35XX Pro, RG35XXH, RG40XXV, RG CubeXX), A10mini V4, R36S, R36H pro max.\n\n  \nPlease join the discord, test and provide feedback for your device.  \n\n\nLinks:  \nWebsite/Download: [https://paperplane.gg](https://paperplane.gg)  \nGithub: https:/github.com/PaperPlaneOS  \nDiscord: [https://discord.gg/HRFgGp22f](https://discord.gg/HRFgGp22f)  \n\n\nTo the Devs: The source code is open and I would love if more people joined on the team to build this into a first class CFW. Add the features you want or simply port it to the devices you like (I would like to port it to Miyoo Flip and Miniloong Pocket 1).  \n\n\nTo the Designers: Would love someone with a more artistic mind than mine (I'm a dev by profession) to join in and create fresh looks/themes.\n\nCheers,\n\nforged\\_blue\n\n*AI assistance used: Yes*",
+      "created_utc": 1797964978
+     }
+    },
     {
      "kind": "t3",
      "data": {
@@ -30,20 +114,6 @@
       "body": "",
       "selftext": "I put off reading How to Read a Book by Mortimer Adler and Charles Van Doren for years because the title sounds either patronizing or absurdly basic. I already know how to read. Why would I need a 400-page manual?\n\nAfter finally going through it and trying the method on a couple of denser books, I think it belongs on everyone's reading list in a sub like this.\n\nMost of us learned elementary reading in school and then got dropped straight into history, philosophy, or science with no real method for tackling a hard argument. So we read from page one to the end, hope things stick, and forget most of it a month later. Adler splits reading into four levels: elementary, inspectional, analytical, and syntopical. The whole book is basically about treating serious nonfiction as an active conversation with the author.\n\nThe part that changed my habits most was his case for \"inspectional reading,\" or systematic skimming before you commit. He's surprisingly unsentimental about books. Most books don't deserve a slow, thorough read, and you shouldn't feel guilty spending 15 minutes mapping a book's structure and deciding it isn't worth your time.\n\nThe other thing that stuck was writing in the margins and forcing myself to state an author's main argument in my own words before I allow myself to agree or disagree. It's humbling how often I think I followed a chapter until I try to explain it without looking back at the page.\n\nParts of it definitely show their age. The tone gets a bit professorial, and his section on speed reading (the hand-sweeping drill) doesn't hold up against modern eye-tracking research. Even with those flaws, it's the most useful book I've picked up for getting more out of every other nonfiction book I read.\n\nHas anyone else here read it? Did any of his rules stick in your normal reading habits, or did you find the full analytical approach too rigid in practice?",
       "created_utc": 1797695273
-     }
-    },
-    {
-     "kind": "t3",
-     "data": {
-      "name": "t3_1yot22q",
-      "subreddit": "Foodica",
-      "title": "This is my kind of Steak Tortillas",
-      "link_title": "",
-      "permalink": "/r/Foodica/comments/1yot22q/this_is_my_kind_of_steak_tortillas/",
-      "url": "https://v.redd.it/4mkhfb2iqj8i1",
-      "body": "",
-      "selftext": "",
-      "created_utc": 1797701642
      }
     },
     {
@@ -294,7 +364,7 @@
       "permalink": "/r/explainlikeimfivebook/comments/1xk9b7h/i_read_the_charisma_myth_by_olivia_fox_cabane/",
       "url": "https://i.redd.it/l45e48oxtsyh1.jpeg",
       "body": "",
-      "selftext": "Most people think charisma is genetic. You either walk into a room and people gravitate toward you or you don’t. Cabane spent years studying charismatic people across business, politics, and social settings and found something nobody expected. Charisma is a learnable skill with exactly three components. And the reason most people don’t have it isn’t because they’re missing a trait. It’s because anxiety, self-doubt, and distraction are actively blocking the signals.\n\nThe three signals: presence, power, warmth.\n\nThat’s it. Every charismatic person you’ve ever met was transmitting all three simultaneously. Remove any one of them and the effect collapses.\n\nPresence is the rarest one. It means being fully locked in on the person in front of you. Not waiting for your turn to talk. Not scanning the room over their shoulder. Not rehearsing your next sentence while they’re still finishing theirs. Cabane says most people have never been given full presence by another human being. The moment you give it to someone, you become memorable instantly. Not because of what you said. Because of how it felt to be around you.\n\nPower is the perception that you can affect the world around you. It’s communicated through body language, vocal tone, and how much space you take up. Confident posture, slower speech, calm movements. Power doesn’t mean dominance. It means groundedness. The person who isn’t fidgeting, isn’t rushing, isn’t performing, reads as powerful because their body language says “I’m not threatened by this situation.”\n\nWarmth is the perception that you’re on the other person’s side. Without warmth, power reads as cold or intimidating. Without power, warmth reads as eager or desperate. You need both. Warmth shows up through genuine eye contact, body orientation toward the person, and facial expressions that aren’t guarded. Cabane says warmth can’t be faked because humans read micro-expressions faster than conscious thought. If you don’t actually care about the person, your face tells the truth before your words do.\n\nThe internal game is everything.\n\nThis is where the book separates from every other social skills guide. Cabane says you can’t hack the external signals without fixing the internal state. If you’re anxious, your body broadcasts anxiety no matter how hard you try to look confident. If you’re distracted, your eyes betray it within seconds. The techniques in the book aren’t “stand like this” and “say that.” They’re cognitive exercises for managing the internal discomfort that kills charisma at the source.\n\nOne example. Before a high-stakes conversation, Cabane recommends a visualization where you imagine your body flooding with warmth from your toes to the top of your head. It sounds ridiculous. The neurological effect is measurable. Your facial muscles soften. Your vocal tone drops. Your body language opens. The other person doesn’t know why you suddenly feel safe to be around. But they feel it.\n\nWhat most people get wrong about charisma:\n\nThey think it means being entertaining, funny, or dominant in conversation. Cabane found the opposite. The most charismatic people in her research talked less than average. They asked more questions. They held eye contact longer. They didn’t compete for attention. They gave it. Charisma isn’t about being interesting. It’s about being interested. The paradox is that the person who makes the conversation entirely about you walks away being the one you can’t stop thinking about.\n\nWhere the book falls short:\n\nCabane’s visualization exercises work but take practice most readers won’t commit to. The book also assumes a level of social baseline that people with genuine social anxiety might not have. Telling someone with a racing heart and sweating palms to “visualize warmth” can feel dismissive. The framework is sound but the gap between understanding it and executing it under real pressure is wider than the book admits.\n\nBut the reframe alone changes how you walk into every room. You’re not missing a personality trait. You’re broadcasting interference. Remove the anxiety, the distraction, and the self-focus, and the charisma that was underneath the whole time finally has space to transmit.\n\nA few people asked about the practice gap the book doesn’t solve. You read about presence, power, and warmth, you understand it intellectually, and then you walk into a room and your anxiety overrides all of it. I closed that gap with [Socialyze](https://socialyze.app/?ref=getsociallyskilled&utm_source=reddit&utm_medium=partner&utm_campaign=getsociallyskilled). It runs 2-minute voice conversations in your browser and breaks down what your delivery actually transmitted. I’d do Cabane’s warmth visualization before a round and then check the feedback to see if anything changed externally. It did. My pacing slowed down. My tone dropped. The feedback flagged fewer rushed responses and noted longer pauses between thoughts, which is exactly what “power” sounds like in a conversation. Without that feedback I was doing the internal exercises and guessing whether they were working. The book tells you what to feel. Socialyze tells you what came out. First time I saw the before and after difference in a breakdown I understood why Cabane says the internal state drives everything. When the anxiety dropped internally, the external signals changed in ways I couldn’t have faked with posture tricks.",
+      "selftext": "Most people think charisma is genetic. You either walk into a room and people gravitate toward you or you don’t. Cabane spent years studying charismatic people across business, politics, and social settings and found something nobody expected. Charisma is a learnable skill with exactly three components. And the reason most people don’t have it isn’t because they’re missing a trait. It’s because anxiety, self-doubt, and distraction are actively blocking the signals.\n\nThe three signals: presence, power, warmth.\n\nThat’s it. Every charismatic person you’ve ever met was transmitting all three simultaneously. Remove any one of them and the effect collapses.\n\nPresence is the rarest one. It means being fully locked in on the person in front of you. Not waiting for your turn to talk. Not scanning the room over their shoulder. Not rehearsing your next sentence while they’re still finishing theirs. Cabane says most people have never been given full presence by another human being. The moment you give it to someone, you become memorable instantly. Not because of what you said. Because of how it felt to be around you.\n\nPower is the perception that you can affect the world around you. It’s communicated through body language, vocal tone, and how much space you take up. Confident posture, slower speech, calm movements. Power doesn’t mean dominance. It means groundedness. The person who isn’t fidgeting, isn’t rushing, isn’t performing, reads as powerful because their body language says “I’m not threatened by this situation.”\n\nWarmth is the perception that you’re on the other person’s side. Without warmth, power reads as cold or intimidating. Without power, warmth reads as eager or desperate. You need both. Warmth shows up through genuine eye contact, body orientation toward the person, and facial expressions that aren’t guarded. Cabane says warmth can’t be faked because humans read micro-expressions faster than conscious thought. If you don’t actually care about the person, your face tells the truth before your words do.\n\nThe internal game is everything.\n\nThis is where the book separates from every other social skills guide. Cabane says you can’t hack the external signals without fixing the internal state. If you’re anxious, your body broadcasts anxiety no matter how hard you try to look confident. If you’re distracted, your eyes betray it within seconds. The techniques in the book aren’t “stand like this” and “say that.” They’re cognitive exercises for managing the internal discomfort that kills charisma at the source.\n\nOne example. Before a high-stakes conversation, Cabane recommends a visualization where you imagine your body flooding with warmth from your toes to the top of your head. It sounds ridiculous. The neurological effect is measurable. Your facial muscles soften. Your vocal tone drops. Your body language opens. The other person doesn’t know why you suddenly feel safe to be around. But they feel it.\n\nWhat most people get wrong about charisma:\n\nThey think it means being entertaining, funny, or dominant in conversation. Cabane found the opposite. The most charismatic people in her research talked less than average. They asked more questions. They held eye contact longer. They didn’t compete for attention. They gave it. Charisma isn’t about being interesting. It’s about being interested. The paradox is that the person who makes the conversation entirely about you walks away being the one you can’t stop thinking about.\n\nWhere the book falls short:\n\nCabane’s visualization exercises work but take practice most readers won’t commit to. The book also assumes a level of social baseline that people with genuine social anxiety might not have. Telling someone with a racing heart and sweating palms to “visualize warmth” can feel dismissive. The framework is sound but the gap between understanding it and executing it under real pressure is wider than the book admits.\n\nBut the reframe alone changes how you walk into every room. You’re not missing a personality trait. You’re broadcasting interference. Remove the anxiety, the distraction, and the self-focus, and the charisma that was underneath the whole time finally has space to transmit.",
       "created_utc": 1793450785
      }
     },
@@ -1332,76 +1402,6 @@
       "body": "",
       "selftext": "I’m not asking for help on which games to buy or which ones to choose I just honestly wanna see people’s opinions because there are so many out there. Feel free to share your favorite game whatever it may be.",
       "created_utc": 1696858531
-     }
-    },
-    {
-     "kind": "t3",
-     "data": {
-      "name": "t3_16b3kt5",
-      "subreddit": "LifeProTips",
-      "title": "LPT Request: What to say to a dealer when purchasing a used car?",
-      "link_title": "",
-      "permalink": "/r/LifeProTips/comments/16b3kt5/lpt_request_what_to_say_to_a_dealer_when/",
-      "url": "https://old.reddit.com/r/LifeProTips/comments/16b3kt5/lpt_request_what_to_say_to_a_dealer_when/",
-      "body": "",
-      "selftext": "I'm planning to purchase a used car sometime soon (used fits my needs better than a new car), and wanted to get some advice and thoughts from people on what they think I need to ask/say to a used car salesman. For some context, I used to work in sales for a while so am familiar with a lot of the typical sales/negotiation nonsense. I'm more so curious about what things you think I need to ask about/look into/avoid when talking to salesman in the future. Any advice/tips welcome!\n\nI live in a city in the US if that's helpful.",
-      "created_utc": 1693955553
-     }
-    },
-    {
-     "kind": "t3",
-     "data": {
-      "name": "t3_160a37y",
-      "subreddit": "golf",
-      "title": "Cut an inch off my driver and…",
-      "link_title": "",
-      "permalink": "/r/golf/comments/160a37y/cut_an_inch_off_my_driver_and/",
-      "url": "https://old.reddit.com/r/golf/comments/160a37y/cut_an_inch_off_my_driver_and/",
-      "body": "",
-      "selftext": "Mid-High handicap here.  About 20.  Been struggling off the tee a lot.  Ton of balls out of play.  Decided to cut my driver shaft down an inch.\n\nFunny story… lots of stuff going on and my head is a little foggy.  Strip the old grip off.  Prep the shaft by removing all the old tape and glue.  Nicely apply the new tape, wet it down and slide the new grip on and SHIT.  I forgot to actually cut the shaft.  Was able to slide the grip off, cut the shaft, and get the grip back on.  Anyway….\n\nPlayed for the first time yesterday. Hit 10 out of 14 fairways and the four I missed were 2 or 3 yards off the edge.  I’ve NEVER driven the ball that well.  And didn’t notice any real difference in distance.  Felt GREAT!!!!\n\nOf course, I couldn’t hit an iron shot, or a wedge, and couldn’t putt.  But at least I could get out of the box.",
-      "created_utc": 1692901853
-     }
-    },
-    {
-     "kind": "t3",
-     "data": {
-      "name": "t3_15jxaf2",
-      "subreddit": "smoking",
-      "title": "Pork belly cinnamon rolls.",
-      "link_title": "",
-      "permalink": "/r/smoking/comments/15jxaf2/pork_belly_cinnamon_rolls/",
-      "url": "https://www.reddit.com/gallery/15jxaf2",
-      "body": "",
-      "selftext": "What a delicious, ridiculous cook for a lazy Sunday.",
-      "created_utc": 1691347874
-     }
-    },
-    {
-     "kind": "t3",
-     "data": {
-      "name": "t3_15hn5i0",
-      "subreddit": "LifeProTips",
-      "title": "LPT: Visiting Loved Ones In the Hospital - Bring Candy Bowl",
-      "link_title": "",
-      "permalink": "/r/LifeProTips/comments/15hn5i0/lpt_visiting_loved_ones_in_the_hospital_bring/",
-      "url": "https://old.reddit.com/r/LifeProTips/comments/15hn5i0/lpt_visiting_loved_ones_in_the_hospital_bring/",
-      "body": "",
-      "selftext": "I am going to keep this short and sweet. If you're ever visiting someone in the hospital, flowers are always nice and cards are lovely. But...\n\nThe best thing you can bring your loved ones when visiting them in the hospital is a large re-fillable bowl full of candy.\n\nMy father had a long stay in the hospital after a stroke. Putting a bowl full of candy next to his bedside was one of the best decisions I've ever made. \n\nHe had nurses from other sides of the building checking on him for this legendary \"bowl of candy\". He would tell me all about the new people he got to meet, the doctors and nurses stopping by for a snickers or a twix.\n\nI would come back to refill it every time he was out. I swear to God every single doctor and nurse in the hospital stopped by at some point.\n\nTLDR: Bring candy to patients in the hospital. Doctors and Nurses love that sort of thing.",
-      "created_utc": 1691114864
-     }
-    },
-    {
-     "kind": "t3",
-     "data": {
-      "name": "t3_152hln3",
-      "subreddit": "LifeProTips",
-      "title": "LPT: brine every single piece of meat you cook and you will never have dry or tasteless meat again.",
-      "link_title": "",
-      "permalink": "/r/LifeProTips/comments/152hln3/lpt_brine_every_single_piece_of_meat_you_cook_and/",
-      "url": "https://old.reddit.com/r/LifeProTips/comments/152hln3/lpt_brine_every_single_piece_of_meat_you_cook_and/",
-      "body": "",
-      "selftext": "Every piece of meat can be brined and gains water weight and flavor from long exposure (over an hour) to salt. That's the tl;dr, it's at the top.\n\n&#x200B;\n\nHave you ever cooked a nice steak or chicken breast that ended up dry and stringy? Try brining your meat before cooking. There are multiple ways to brine, but the end result is the same; the meat absorbs water and salt which add flavor and \"succulence\" or juiciness.\n\nMeat has a lower salt content than saltwater. When you surround the outside of the meat with salt, the permeable membranes in the meat allow salt water to evenly penetrate the meat's internal structure. This is because the dissolved salt wants to balance itself throughout its available area in water similar to how areas of high and low air pressure want to balance across their areas. The process is called osmosis.\n\nEDIT 1: I fail high school science because that's not how osmosis works, the water is gained because the salt activates muscle fibers and the fibers expand and suck up the water. Or something.\n\nThe result is that water and salt are distributed throughout the meat prior to cooking. Meat can gain 10% of its weight in saltwater. When cooked, this results in better flavor and higher retained water. However, when Maillard reactions are desired, i.e. a sear or crust, it is very important to dry the outside before cooking so the meat can fry on the outside instead of steam.\n\nBrining also makes the meat a harsher environment for harmful microbes. Some brines help the meat's internal enzymes tenderize the meat. Many many benefits.\n\nYou can 'wet' or 'dry' brine. Some pieces of meat are more suited to one method or the other. If you're not sure how to brine a piece of meat, the internet is a lovely resource. Here are some examples:\n\n\\- Steaks can be seasoned with salt and pepper and left in the fridge for a few hours to rest. Do your best to allow air to access all sides of the meat. I use two chopsticks or a couple of forks. The water on the surface of the meat will dissolve the salt. The resulting saltwater will penetrate the meat and do two good things - brine the meat and it dry the outside to help create Maillard reactions when cooking.\n\n\\- Chickens and other birds can be thoroughly rubbed with salt and other seasonings and left in the fridge to rest overnight. Since there is a lot of meat, we can be generous with the seasonings, working them into every crevice of the meat and under the skin. Same as the steak, the seasonings will help the bird retain water and dry out the skin to help it crisp.\n\n\\- Large roasts and meats with high amounts of connective tissue or long cook times can be submerged in saltwater, milk, pickle juice, clarified butter, and on and on. There are many creative methods out there. Some well-known examples include buttermilk fried chicken, pastrami, and corned beef which can be brined for several days!\n\n&#x200B;\n\nSince my first time brining and properly cooking a piece of chicken, my feeling now is that I'm wasting the potential and not respecting the precious resource that is meat. I hope you will try it and maybe you will feel the same!\n\nEDIT 2: yes this will add sodium to your diet but not as much as eating processed or restaurant foods which are loaded with salt.",
-      "created_utc": 1689636438
      }
     }
    ]
