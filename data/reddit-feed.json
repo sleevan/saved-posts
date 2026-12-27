@@ -1,9 +1,23 @@
 {
- "fetched_at": "2026-12-25T15:30:38Z",
+ "fetched_at": "2026-12-27T12:10:33Z",
  "source": "browser",
  "feed": {
   "data": {
    "children": [
+    {
+     "kind": "t3",
+     "data": {
+      "name": "t3_1kcw5t5",
+      "subreddit": "BluePrince",
+      "title": "I don't seem to \"get it\"?",
+      "link_title": "",
+      "permalink": "/r/BluePrince/comments/1kcw5t5/i_dont_seem_to_get_it/",
+      "url": "https://old.reddit.com/r/BluePrince/comments/1kcw5t5/i_dont_seem_to_get_it/",
+      "body": "",
+      "selftext": "Hey everyone! I've been playing blue prince for a little bit now since it was recommended to me by a few fans and friends and I'm sorry to say that I just don't...get it? It was pushed as some sort of amazing mysterious puzzle game akin to Myst and Riven, but I've reached Day 12 now and all it seems to be is a RNG maze with a couple of room puzzles (like the dart board and the statement boxes) thrown in. Sure, I know the boiler room needs to go next to the lab for power, but honestly with the random nature of drafting rooms, how the heck am I supposed to guarantee that?\nAm I missing something or do I have to keep just throwing myself at the mercy of the RNG gods...?",
+      "created_utc": 1746175557
+     }
+    },
     {
      "kind": "t3",
      "data": {
@@ -252,7 +266,7 @@
       "permalink": "/r/lotrlcg/comments/1yc7775/offline_opensource_player_android_ios_desktop_web/",
       "url": "https://v.redd.it/vk2dfgxd6f5i1",
       "body": "",
-      "selftext": "Hi all,\n\nThe same disclaimer as last time: this project is built with AI-assisted development, so if that's not for you, feel free to skip this one.\n\nBig news first, today the app gets a web version you can play in your browser at [https://ringsplayer.app](https://ringsplayer.app), and with it comes the full release, version 1.0.0.\n\nIn [my first post](https://www.reddit.com/r/lotrlcg/s/YBNU2Hd7pG) I said the browser build was for development only and that I had no plans to support it. I changed my mind, and it became the milestone I wanted to reach before calling this 1.0.0. There's nothing to install, and it works offline after the first visit. A small disclaimer: browsers have their limits, so the native phone apps and the desktop apps still run better and feel better. If you can install one of those, I'd pick it over the browser.\n\nFor anyone who missed the first post, this is an offline app I built so I could play while travelling. I honestly didn't expect much when I shared it. Then people installed it, played it, and started telling me what was broken and what they wished it had.\n\nA small community has formed around the app, here and on Discord, and it keeps growing. A lot of the fixes, and some of the features I like most, started as a bug report or an idea from one of you. Thank you. It's a much better game now than the one I posted :)\n\nHere's what else changed since then:\n\n\\- It had the RCO campaigns then. Now every official cycle is in, plus The Hobbit and The Lord of the Rings sagas and the standalone scenarios. That's 121 scenarios, up from 50.\n\n\\- Nightmare was in 7 scenarios. Now every scenario that has a Nightmare deck can be played in Nightmare, 72 in all.\n\n\\- It was phone and tablet only. Now there are apps for Windows, macOS and Linux too (still experimental).\n\n\\- It has music and sound effects now, and each scenario has its own music.\n\n\\- You can back up your saves and restore them.\n\n\\- A lot of bugs are gone. I'm sure a few are still hiding, so please keep reporting them.\n\nIt has been installed a bit over 2,000 times, which still surprises me.\n\nOne correction to my first post. I said the app only goes online to import a RingsDB deck. It now also checks once a day for a new version, and you can turn that off in Settings. There are still no accounts, ads, analytics or tracking.\n\nThe next step is to add community content (ALeP, Legacy of Fëanor, First Age and others), this will be done over time.\n\nThe repo has the install steps for every platform: [https://github.com/j-jmnz/middle-earth-player](https://github.com/j-jmnz/middle-earth-player)\n\nAnd the Discord, if you want to say hi, get help or share an idea: [https://discord.gg/9tY2jVy32](https://discord.gg/9tY2jVy32)\n\nThanks again for everyone who has contributed and see you at the table!\n\nEdit: ALeP content is now available!\nEdit2: user Feats and Achievements are also now available!",
+      "selftext": "Hi all,\n\nThe same disclaimer as last time: this project is built with AI-assisted development, so if that's not for you, feel free to skip this one.\n\nBig news first, today the app gets a web version you can play in your browser at [https://ringsplayer.app](https://ringsplayer.app), and with it comes the full release, version 1.0.0.\n\nIn [my first post](https://www.reddit.com/r/lotrlcg/s/YBNU2Hd7pG) I said the browser build was for development only and that I had no plans to support it. I changed my mind, and it became the milestone I wanted to reach before calling this 1.0.0. There's nothing to install, and it works offline after the first visit. A small disclaimer: browsers have their limits, so the native phone apps and the desktop apps still run better and feel better. If you can install one of those, I'd pick it over the browser.\n\nFor anyone who missed the first post, this is an offline app I built so I could play while travelling. I honestly didn't expect much when I shared it. Then people installed it, played it, and started telling me what was broken and what they wished it had.\n\nA small community has formed around the app, here and on Discord, and it keeps growing. A lot of the fixes, and some of the features I like most, started as a bug report or an idea from one of you. Thank you. It's a much better game now than the one I posted :)\n\nHere's what else changed since then:\n\n\\- It had the RCO campaigns then. Now every official cycle is in, plus The Hobbit and The Lord of the Rings sagas and the standalone scenarios. That's 121 scenarios, up from 50.\n\n\\- Nightmare was in 7 scenarios. Now every scenario that has a Nightmare deck can be played in Nightmare, 72 in all.\n\n\\- It was phone and tablet only. Now there are apps for Windows, macOS and Linux too (still experimental).\n\n\\- It has music and sound effects now, and each scenario has its own music.\n\n\\- You can back up your saves and restore them.\n\n\\- A lot of bugs are gone. I'm sure a few are still hiding, so please keep reporting them.\n\nIt has been installed a bit over 2,000 times, which still surprises me.\n\nOne correction to my first post. I said the app only goes online to import a RingsDB deck. It now also checks once a day for a new version, and you can turn that off in Settings. There are still no accounts, ads, analytics or tracking.\n\nThe next step is to add community content (ALeP, Legacy of Fëanor, First Age and others), this will be done over time.\n\nThe repo has the install steps for every platform: [https://github.com/j-jmnz/middle-earth-player](https://github.com/j-jmnz/middle-earth-player)\n\nAnd the Discord, if you want to say hi, get help or share an idea: [https://discord.gg/d3jWHRd8ZE](https://discord.gg/d3jWHRd8ZE)\n\nThanks again for everyone who has contributed and see you at the table!\n\nEdit: ALeP content is now available!\nEdit2: user Feats and Achievements are also now available!",
       "created_utc": 1796336402
      }
     },
@@ -1388,20 +1402,6 @@
       "body": "",
       "selftext": "With v55 right around the corner with it's slow rollout. Is there any service that can be permanently stopped/disabled/etc, adb command that could be used to avoid updates without completely blocking internet access to the quest?\n\nAlternatively, I can't find the updated site list that could be used to block quest updates for meta?  \n\n\nEdit: Made the post because all related information I could find is outdated. Regards\n\n&#x200B;",
       "created_utc": 1688326103
-     }
-    },
-    {
-     "kind": "t3",
-     "data": {
-      "name": "t3_173rz0m",
-      "subreddit": "oculus",
-      "title": "What’s the best VR game of all time in your opinion?",
-      "link_title": "",
-      "permalink": "/r/oculus/comments/173rz0m/whats_the_best_vr_game_of_all_time_in_your_opinion/",
-      "url": "https://old.reddit.com/r/oculus/comments/173rz0m/whats_the_best_vr_game_of_all_time_in_your_opinion/",
-      "body": "",
-      "selftext": "I’m not asking for help on which games to buy or which ones to choose I just honestly wanna see people’s opinions because there are so many out there. Feel free to share your favorite game whatever it may be.",
-      "created_utc": 1696858531
      }
     }
    ]
