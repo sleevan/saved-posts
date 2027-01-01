@@ -267,10 +267,15 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.25,1.15)}
   .hero .big{font-size:20px}
   .hero-actions{margin-top:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .hero-actions .btn{padding:5px 12px;font-size:13px;white-space:nowrap}
-  .banner{padding:12px 14px;gap:10px}
+  /* on phones the save/sync prompt floats at the bottom instead of pushing the page down */
+  .banner{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:28;margin:0;padding:12px 14px;gap:10px;
+    background:var(--paper);box-shadow:0 10px 34px rgba(29,26,22,.22);animation:banner-up .35s cubic-bezier(.2,.8,.2,1)}
+  .banner > div:first-child{min-width:0}
+  body:has(#saveBanner:not([hidden])) .app{padding-bottom:190px}
+  @keyframes banner-up{from{transform:translateY(120%);opacity:0}}
   .banner strong{font-size:17px}
 }
-@media (max-width:860px) and (prefers-reduced-motion:reduce){.rail{transition:none}}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.rail{transition:none}.banner{animation:none}}
 </style>
 </head>
 <body>
